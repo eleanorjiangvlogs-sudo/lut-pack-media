@@ -1,0 +1,662 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Silkscreen&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>調色飲料站</title>
+<style>
+/* 調色飲料站: cream shop counter, film-box yellow / purple / red, retro stripe decals; drinks stay pixel sprites */
+#lnshop{--cream:#f8f0de;--card:#fffaf0;--ink:#1c1626;--ink2:#3a3242;--muted:#6b6170;--line:rgba(28,22,38,.14);
+ --yellow:#ffb81c;--red:#e0322b;--purple:#6e2a80;--orange:#f26b21;--navy:#1e2a5a;--blue:#2f6db5;
+ --f-main:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--f-pix:'Silkscreen','IBM Plex Mono',monospace;
+ font-family:var(--f-main);color:var(--ink);background:var(--cream);line-height:1.65;position:relative;overflow:hidden;font-weight:500;color-scheme:light}
+#lnshop *{box-sizing:border-box}
+#lnshop .wrap{max-width:1120px;margin:0 auto;position:relative;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+#lnshop section{padding-block:88px;position:relative}
+#lnshop h1,#lnshop h2,#lnshop h3{margin:0;font-weight:900;text-wrap:balance;letter-spacing:.01em}
+#lnshop h2{font-size:clamp(30px,4.6vw,50px);line-height:1.15}
+#lnshop p{margin:0}
+#lnshop .eyebrow{display:inline-block;align-self:flex-start;font-family:var(--f-pix);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--card);background:var(--ink);padding:5px 12px;border-radius:999px}
+#lnshop .eyebrow.r{background:var(--red)}#lnshop .eyebrow.p{background:var(--purple)}#lnshop .eyebrow.b{background:var(--blue)}#lnshop .eyebrow.o{background:var(--orange)}
+#lnshop .lede{color:var(--ink2);font-size:17px;max-width:620px}
+#lnshop .head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+#lnshop .btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:900;font-size:17px;color:#fff;background:var(--red);padding:15px 30px;border-radius:999px;text-decoration:none;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+#lnshop .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+#lnshop .btn.y{background:var(--yellow);color:var(--ink)}
+#lnshop .link{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+#lnshop button:focus-visible,#lnshop a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+#lnshop .pix{image-rendering:pixelated;shape-rendering:crispEdges}
+/* stripe decal */
+#lnshop .stripes{display:flex;flex-direction:column;position:absolute;left:0;right:0;bottom:0}
+#lnshop .stripes i{display:block;height:7px}
+#lnshop .stripes i:nth-child(1){background:var(--navy)}#lnshop .stripes i:nth-child(2){background:var(--purple)}#lnshop .stripes i:nth-child(3){background:var(--red)}#lnshop .stripes i:nth-child(4){background:var(--orange)}#lnshop .stripes i:nth-child(5){background:var(--yellow)}
+#lnshop .stripes.top{top:0;bottom:auto}
+#lnshop .sticker{position:absolute;z-index:4;width:112px;height:112px;border-radius:50%;background:var(--red);color:var(--yellow);border:2.5px solid var(--ink);display:grid;place-items:center;text-align:center;font-weight:900;font-size:15px;line-height:1.25;transform:rotate(-12deg);box-shadow:3px 3px 0 var(--ink)}
+#lnshop .sticker.p{background:var(--purple);color:#fff}#lnshop .sticker.y{background:var(--yellow);color:var(--ink)}
+/* logo */
+#lnshop .lg{display:inline-block;line-height:0;flex:0 0 auto}
+#lnshop .lg svg{width:100%;height:100%;display:block}
+#lnshop .lg-s{width:22px;height:29px}
+#lnshop .lg-b{width:.78em;height:1.02em}
+#lnshop .lg-bb{width:26px;height:34px}
+/* hero */
+#lnshop .hero{background:var(--yellow);padding-block:64px 110px}
+#lnshop .topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--f-pix);font-size:12px;letter-spacing:.1em;margin-bottom:40px}
+#lnshop .brand{display:inline-flex;align-items:center;gap:10px}
+#lnshop .title{font-size:clamp(52px,9.5vw,118px);line-height:1;display:flex;align-items:flex-end;gap:.12em;flex-wrap:wrap}
+#lnshop .title em{font-style:normal;color:var(--red)}
+#lnshop .hero .sticker{right:max(24px,6%);top:56px}
+#lnshop .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:26px}
+#lnshop .hero-sub{font-size:clamp(20px,2.4vw,26px);font-weight:900;max-width:580px;line-height:1.4}
+#lnshop .hero-sub span{display:block;color:var(--ink2);font-weight:500;font-size:16px;margin-top:10px;line-height:1.65}
+#lnshop .actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;max-width:420px}
+#lnshop .price-note{flex-basis:100%;font-size:13.5px;color:var(--ink2)}
+#lnshop .usp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+#lnshop .usp div{padding:16px;background:var(--card);border:2px solid var(--ink);border-radius:12px;border-top:8px solid var(--c)}
+#lnshop .usp b{display:block;font-size:17px}
+#lnshop .usp span{font-size:13.5px;color:var(--muted)}
+#lnshop .trust{margin-top:16px;font-size:13.5px;color:var(--ink2)}
+#lnshop .demo{position:relative;margin-top:44px}
+/* screens */
+#lnshop .screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:12px;max-width:100%;border:3px solid var(--ink);isolation:isolate}
+#lnshop .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+#lnshop .screen img.on{opacity:1}
+#lnshop .screen video.grain{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:overlay;z-index:2;opacity:0;transition:opacity .4s;pointer-events:none}
+#lnshop .screen video.grain.on{opacity:1}
+#lnshop .cap{position:absolute;z-index:3;left:14px;bottom:14px;font-size:14px;font-weight:700;color:#fff;background:rgba(28,22,38,.7);padding:4px 12px;border-radius:999px;pointer-events:none}
+#lnshop .cap.r{left:auto;right:14px;font-family:var(--f-mono);font-weight:500;font-size:12px}
+#lnshop .screen.drop{outline:4px dashed var(--red);outline-offset:-4px}
+/* pixel cups */
+#lnshop .cups{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+#lnshop .cup{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--ink);font:inherit;padding:0;cursor:grab;user-select:none;touch-action:none}
+#lnshop .cup svg{width:72px;height:108px}
+#lnshop .cup:hover svg{animation:ln-bob .5s steps(2) infinite}
+@keyframes ln-bob{50%{transform:translateY(-4px)}}
+#lnshop .cup .nm{font-weight:900;font-size:15px}
+#lnshop .cup .en{font-family:var(--f-pix);font-size:10px;letter-spacing:.06em;color:var(--muted)}
+#lnshop .cup.active .nm{color:#fff;background:var(--c);padding:0 10px;border-radius:999px}
+#lnshop .ghost{position:fixed;z-index:9999;pointer-events:none;width:72px;height:108px;transform:translate(-50%,-65%)}
+#lnshop .hand{position:absolute;z-index:6;left:0;top:0;width:30px;height:36px;opacity:0;pointer-events:none}
+#lnshop .hand.show{opacity:1}
+#lnshop .fly{position:absolute;z-index:5;left:0;top:0;width:68px;height:102px;opacity:0;pointer-events:none}
+#lnshop .bit{position:absolute;z-index:4;width:8px;height:8px;pointer-events:none}
+/* tasting bar */
+#lnshop .scenes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+#lnshop .scenes button{border:2px solid var(--line);border-radius:12px;padding:6px 6px 10px;background:var(--card);cursor:pointer;color:var(--ink);font:inherit;font-weight:700;font-size:14px;text-align:left;min-width:0}
+#lnshop .scenes img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;margin-bottom:8px}
+#lnshop .scenes .tag{display:block;font-family:var(--f-pix);font-size:9.5px;letter-spacing:.05em;color:var(--muted);font-weight:400}
+#lnshop .scenes button[aria-pressed="true"]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff}
+#lnshop .controls{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:22px}
+#lnshop .ctl-g{display:flex;gap:28px;flex-wrap:wrap}
+#lnshop .ctl-l{font-weight:700;font-size:13px;color:var(--muted);margin-bottom:8px}
+#lnshop .seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:2px;background:var(--card)}
+#lnshop .seg button{font:inherit;font-weight:700;font-size:14.5px;padding:7px 16px;border-radius:999px;border:0;background:transparent;color:var(--ink2);cursor:pointer}
+#lnshop .seg button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+#lnshop .order{font-family:var(--f-mono);font-size:13px;color:var(--muted);text-align:right}
+#lnshop .order b{display:block;font-family:var(--f-main);font-size:20px;color:var(--ink);font-weight:900}
+#lnshop .bar-cups{justify-content:flex-start;gap:26px;margin-top:26px}
+#lnshop .reset{font:inherit;font-size:13px;font-weight:700;text-decoration:underline;color:var(--muted);background:none;border:0;cursor:pointer;margin-top:10px;padding:0}
+#lnshop .gnote{font-size:12.5px;color:var(--muted);margin-top:12px}
+/* gallery */
+#lnshop .gal{background:var(--card)}
+#lnshop .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#lnshop .gcell{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;border-radius:10px;border:2px solid var(--ink);cursor:pointer;background:#000;user-select:none;touch-action:manipulation}
+#lnshop .gcell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+#lnshop .gcell img.b{opacity:0}
+#lnshop .gcell.feat{grid-column:1/-1}
+#lnshop .gcell.feat figcaption{font-size:15px;left:14px;bottom:14px;padding:4px 14px}
+#lnshop .gcell:hover img.b,#lnshop .gcell.show img.b{opacity:1}
+#lnshop .gcell figcaption{position:absolute;left:8px;bottom:8px;font-size:12px;font-weight:700;color:#fff;background:rgba(28,22,38,.72);padding:2px 9px;border-radius:999px}
+#lnshop .gcell .tg{position:absolute;right:8px;top:8px;font-family:var(--f-pix);font-size:9.5px;color:var(--ink);background:var(--yellow);padding:2px 7px;border-radius:999px}
+#lnshop .gcell .tg{background:#fff}#lnshop .gcell:hover .tg,#lnshop .gcell.show .tg{background:var(--yellow)}
+/* before/after */
+#lnshop .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+#lnshop .tabs button{font:inherit;font-weight:700;font-size:15px;background:var(--card);border:2px solid var(--ink);border-radius:999px;color:var(--ink);padding:6px 16px;cursor:pointer}
+#lnshop .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+#lnshop .ba{position:relative;aspect-ratio:16/9;overflow:hidden;max-width:100%;background:#000;border-radius:12px;border:3px solid var(--ink)}
+#lnshop .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lnshop .ba .after{clip-path:inset(0 0 0 var(--p,50%))}
+#lnshop .ba .line{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;background:var(--yellow);transform:translateX(-1px);pointer-events:none}
+#lnshop .ba .knob{position:absolute;top:50%;left:var(--p,50%);width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);color:var(--ink);display:grid;place-items:center;font-size:15px;font-weight:900;pointer-events:none}
+#lnshop .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+#lnshop .ba .t{position:absolute;bottom:14px;font-size:13px;font-weight:700;color:#fff;background:rgba(28,22,38,.7);padding:3px 10px;border-radius:999px;pointer-events:none}
+#lnshop .ba .t.l{left:14px}#lnshop .ba .t.r{right:14px}
+/* menu */
+#lnshop .menu{background:var(--purple);color:#fff;padding-bottom:110px}
+#lnshop .menu .lede,#lnshop .menu .sugar p{color:#eadff0}
+#lnshop .menu .eyebrow{background:var(--yellow);color:var(--ink)}
+#lnshop .board{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#lnshop .dr{position:relative;padding:28px 24px;display:flex;flex-direction:column;gap:10px;background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:16px;border-top:12px solid var(--c);box-shadow:5px 5px 0 var(--ink)}
+#lnshop .dr svg{width:64px;height:96px}
+#lnshop .swatch{display:flex;height:22px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+#lnshop .swatch i{flex:1}
+#lnshop .swlbl{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:-4px}
+#lnshop .dr .no{font-family:var(--f-pix);font-size:11px;letter-spacing:.08em;color:var(--c)}
+#lnshop .dr h3{font-size:36px;line-height:1.1}
+#lnshop .dr .en{font-family:var(--f-pix);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+#lnshop .dr p{color:var(--ink2);font-size:15.5px}
+#lnshop .dr .notes{display:flex;flex-wrap:wrap;gap:8px}
+#lnshop .dr .notes span{font-size:13px;padding:3px 12px;border-radius:999px;background:var(--c);color:#fff;font-weight:700}
+#lnshop .dr .sticker{width:84px;height:84px;font-size:13px;right:-14px;top:-26px}
+#lnshop .sugar{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+#lnshop .sugar h3{font-size:21px;margin-bottom:6px}
+#lnshop .sugar .k{font-family:var(--f-pix);font-size:11px;letter-spacing:.08em;color:var(--yellow);margin-bottom:6px}
+/* take-away bag: drinks fall in on scroll */
+#lnshop .bagzone{display:flex;flex-direction:column;align-items:center;margin-top:56px}
+#lnshop .bag{position:relative;width:260px;height:234px}
+#lnshop .bag svg{position:absolute;inset:0;width:100%;height:100%}
+#lnshop .bag-back{z-index:4}#lnshop .bag-front{z-index:6}
+#lnshop .bag.bump svg{animation:ln-bump .3s steps(3)}
+@keyframes ln-bump{50%{transform:scale(1.07,.93) translateY(4px)}}
+#lnshop .bagtxt{margin-top:16px;font-weight:900;color:var(--yellow);font-size:19px;text-align:center;min-height:1.6em}
+#lnshop .mfly{position:absolute;left:0;top:0;width:64px;height:96px;z-index:5;pointer-events:none;opacity:0;will-change:transform}
+#lnshop .mfly svg{width:100%;height:100%}
+#lnshop .cv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+#lnshop .ba .line,#lnshop .ba .knob,#lnshop .ba .t{z-index:2}#lnshop .ba input{z-index:3}
+#lnshop .gcell figcaption,#lnshop .gcell .tg{z-index:2}
+/* other cameras */
+#lnshop .others{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#lnshop .others .ba{border-radius:10px;border-width:2px;aspect-ratio:9/16}
+#lnshop .others p b{color:var(--ink)}
+#lnshop .others p{margin-top:10px;font-size:14px;color:var(--muted)}
+/* mid CTA */
+#lnshop .mid-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px;padding:22px 26px;border:2.5px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);border-left:14px solid var(--red)}
+#lnshop .mid-cta p{font-size:15.5px;color:var(--ink2);min-width:0}
+#lnshop .mid-cta b{display:block;color:var(--ink);font-size:19px}
+/* offer */
+#lnshop .offer-s{background:var(--yellow);padding-top:100px}
+#lnshop .offer{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+#lnshop .carrier{position:relative;display:flex;flex-direction:column;align-items:center}
+#lnshop .carrier .row{display:flex;gap:6px;align-items:flex-end;position:relative;z-index:2;margin-bottom:-26px}
+#lnshop .carrier .row svg{width:84px;height:126px}
+#lnshop .carrier .tray{width:min(100%,400px);height:auto}
+#lnshop .carrier .lbl{display:flex;gap:6px;margin-top:14px}
+#lnshop .carrier .lbl span{width:84px;text-align:center;font-size:12.5px;font-weight:900}
+#lnshop .carrier .sticker{right:-2%;top:-64px}
+#lnshop .stack{background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:6px 22px 22px;box-shadow:6px 6px 0 var(--ink)}
+#lnshop .stack .it{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+#lnshop .stack .it b{font-size:17px}
+#lnshop .stack .it span{display:block;font-size:13.5px;color:var(--muted)}
+#lnshop .stack .v{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+#lnshop .stack .v s{color:var(--muted)}
+#lnshop .stack .free{display:inline-block;font-family:var(--f-pix);font-size:11px;color:#fff;background:var(--red);padding:2px 8px;border-radius:999px;margin-top:2px}
+#lnshop .total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-variant-numeric:tabular-nums}
+#lnshop .total span{color:var(--muted)}
+#lnshop .total s{color:var(--muted);font-family:var(--f-mono)}
+#lnshop .stack .v .free{display:inline-block;color:#fff}
+#lnshop .coupon{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 2px;padding:10px 14px;border:2px dashed var(--red);border-radius:10px;background:#fff1ec;color:var(--red);font-weight:700;font-size:15px}
+#lnshop .coupon b{font-weight:900}
+#lnshop .now{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 20px}
+#lnshop .now b{font-size:clamp(36px,4.6vw,50px);font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+#lnshop .now span{font-size:13px;font-weight:700;background:var(--purple);color:#fff;padding:3px 12px;border-radius:999px}
+/* steps */
+#lnshop .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+#lnshop .step{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:24px}
+#lnshop .step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-family:var(--f-pix);font-size:16px;border:2px solid var(--ink)}
+#lnshop .step h3{font-size:21px;margin:14px 0 8px}
+#lnshop .step p{color:var(--ink2);font-size:15.5px}
+#lnshop .note{margin-top:28px;padding:16px 20px;border:2px dashed var(--ink);border-radius:12px;color:var(--ink2);font-size:15px;background:#fff7e3}
+#lnshop .soft{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+#lnshop .sw{position:relative;border:2px solid var(--line);border-radius:14px;padding:20px 10px 16px;text-align:center;background:var(--card);opacity:.3;transform:translateY(14px);transition:opacity .5s,transform .5s,border-color .5s,box-shadow .5s}
+#lnshop .soft.in .sw{opacity:1;transform:none;border-color:var(--ink);box-shadow:4px 4px 0 var(--c)}
+#lnshop .sw .ic{width:44px;height:44px;margin:0 auto 10px;display:block;object-fit:contain}
+#lnshop .sw b{display:block;font-size:14px;line-height:1.3}
+#lnshop .sw span{font-size:11.5px;color:var(--muted)}
+#lnshop .sw .tk{position:absolute;top:-12px;right:-12px;width:30px;height:30px;transform:scale(0);transition:transform .32s steps(3)}
+#lnshop .soft.in .sw .tk{transform:scale(1)}
+/* faq */
+#lnshop .faq{border-top:2px solid var(--ink)}
+#lnshop .faq-item{border-bottom:2px solid var(--ink)}
+#lnshop .faq-q{width:100%;text-align:left;font:inherit;font-weight:900;font-size:18px;color:var(--ink);background:none;border:0;padding:20px 0;cursor:pointer;display:flex;justify-content:space-between;gap:20px}
+#lnshop .faq-q::after{content:"+";font-weight:900;color:var(--red);font-size:24px;line-height:1;transition:transform .2s}
+#lnshop .faq-item.open .faq-q::after{transform:rotate(45deg)}
+#lnshop .faq-a{display:none;padding:0 0 22px;color:var(--ink2);max-width:720px}
+#lnshop .faq-item.open .faq-a{display:block}
+/* final cta */
+#lnshop .cta{text-align:center;padding-block:120px;background:var(--red);color:#fff}
+#lnshop .cta h2{color:var(--yellow);font-size:clamp(42px,7vw,84px);margin-top:18px}
+#lnshop .cta .sub{color:#ffe7df;margin:14px 0 30px}
+#lnshop .cta .eyebrow{background:var(--yellow);color:var(--ink)}
+/* buy bar */
+#lnshop .buybar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--ink);color:#fff;border-top:5px solid var(--yellow);transform:translateY(115%);transition:transform .35s}
+#lnshop .buybar.show{transform:none}
+#lnshop .bb-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px}
+#lnshop .bb-in div{flex:1;min-width:0}
+#lnshop .bb-in b{display:block;font-size:15px}
+#lnshop .bb-in span{font-size:12.5px;color:#c9c0cf}
+#lnshop .bb-in .btn{padding:11px 22px;font-size:15px;white-space:nowrap;box-shadow:3px 3px 0 var(--yellow);border-color:var(--yellow)}
+@media (max-width:880px){#lnshop .board,#lnshop .steps,#lnshop .sugar,#lnshop .others,#lnshop .offer{grid-template-columns:1fr}#lnshop .usp{grid-template-columns:1fr 1fr}#lnshop .order{text-align:left}#lnshop section{padding-block:68px}#lnshop .grid{grid-template-columns:repeat(2,1fr)}#lnshop .soft{grid-template-columns:repeat(3,1fr)}#lnshop .hero .sticker{top:24px;width:88px;height:88px;font-size:12.5px}#lnshop .board{gap:34px}
+ #lnshop .scenes{display:flex;overflow-x:auto;padding-bottom:6px}#lnshop .scenes button{flex:0 0 150px}}
+@media (max-width:880px){#lnshop .others{grid-template-columns:repeat(3,72%);overflow-x:auto;padding-bottom:8px}}
+@media (max-width:520px){#lnshop .hero .sticker{display:none}#lnshop .soft{grid-template-columns:repeat(2,1fr)}#lnshop .bb-in span{display:none}#lnshop .mid-cta .btn{width:100%;justify-content:center}#lnshop .usp{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#lnshop *{animation:none!important;transition:none!important}}
+
+/* ---- v3 polish ---- */
+#lnshop .brandrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+#lnshop .brandrow b{font-size:22px;font-weight:900;letter-spacing:.06em}
+#lnshop .lg-h{width:34px;height:45px}
+#lnshop .friend{font-size:14px;font-weight:700;background:var(--ink);color:var(--yellow);padding:4px 12px;border-radius:999px;transform:rotate(-2deg)}
+#lnshop .title{font-size:clamp(40px,6.6vw,84px);line-height:1.12;display:block;max-width:820px}
+#lnshop .hero-sub{font-size:clamp(17px,1.8vw,20px);font-weight:500;color:var(--ink2);max-width:520px;line-height:1.6}
+#lnshop .price-note{font-size:14px;font-weight:700}
+#lnshop .price-note s{color:var(--muted);font-weight:500}
+#lnshop .perks{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:14.5px;font-weight:700}
+#lnshop .perks li::before{content:"✓";color:var(--red);font-weight:900;margin-right:6px}
+#lnshop .num{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:13px;font-weight:500;letter-spacing:.12em;color:var(--muted)}
+#lnshop .num::before{content:"";width:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--navy) 0 20%,var(--purple) 0 40%,var(--red) 0 60%,var(--orange) 0 80%,var(--yellow) 0)}
+#lnshop .menu .num{color:#d9c7e2}
+#lnshop .hint{font-size:13.5px;font-weight:700;color:var(--red);margin:22px 0 -8px;animation:ln-nudge 1.6s ease-in-out infinite}
+@keyframes ln-nudge{50%{transform:translateY(3px)}}
+#lnshop .inline-cta{margin-top:34px;padding-top:22px;border-top:2px dashed var(--line);font-size:16px;font-weight:700;color:var(--ink2)}
+#lnshop .inline-cta a{color:var(--red);text-decoration:none;border-bottom:2px solid var(--red);margin-left:6px;white-space:nowrap}
+#lnshop .maker{background:var(--cream)}
+#lnshop .maker-in{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center}
+#lnshop .face{width:300px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--yellow);max-width:100%}
+#lnshop .face{position:relative}#lnshop .face img{position:absolute;width:285.7%;height:auto;max-width:none;left:-79.5%;top:-19.6%;display:block}
+#lnshop .maker h2{font-size:clamp(26px,3.4vw,38px);margin:14px 0 16px;line-height:1.3}
+#lnshop .maker-t>p:not(.num):not(.sig){color:var(--ink2);font-size:16.5px;max-width:560px}
+#lnshop .sig{margin-top:22px;font-size:14px;color:var(--muted)}
+#lnshop .sig b{display:block;font-size:22px;color:var(--ink);font-weight:900;margin-bottom:2px}
+#lnshop .sig a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+#lnshop .sig a:hover{color:var(--ink)}
+#lnshop .receipt{position:relative;border-radius:4px;padding-top:4px;-webkit-mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% 0/22px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/22px 51% repeat-x;mask:radial-gradient(circle 7px at 50% 0,#0000 98%,#000) 50% 0/22px 51% repeat-x,radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 50% 100%/22px 51% repeat-x;box-shadow:none;border:0;padding:22px 26px 30px}
+#lnshop .rc-wrap{filter:drop-shadow(6px 6px 0 var(--ink))}
+#lnshop .rc-h{text-align:center;padding:10px 0 14px;border-bottom:2px dashed var(--line);margin-bottom:4px}
+#lnshop .rc-h b{display:block;font-size:22px;font-weight:900;letter-spacing:.1em}
+#lnshop .rc-h span{font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;color:var(--muted)}
+#lnshop .receipt .it{border-bottom:1px dotted var(--line)}
+#lnshop .receipt .total{border-top:2px dashed var(--line);margin-top:6px}
+#lnshop .now{position:relative;align-items:center;justify-content:flex-start;gap:18px}
+#lnshop .now .tl{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;color:var(--muted);background:none;padding:0}
+#lnshop .now .stamp{position:absolute;right:0;top:50%;margin-top:-26px;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);background:transparent;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:900;line-height:1.2;text-align:center;opacity:.9}
+@media (max-width:880px){
+ #lnshop .maker-in{grid-template-columns:1fr;gap:28px;justify-items:start}
+ #lnshop .face{width:180px}
+ #lnshop .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:26px 4px 18px;grid-template-columns:none}
+ #lnshop .dr{flex:0 0 80%;scroll-snap-align:start}
+}
+@media (max-width:520px){
+ #lnshop .bar-cups{gap:6px;justify-content:space-between}
+ #lnshop .bar-cups .cup svg{width:54px;height:81px}
+ #lnshop .bar-cups .cup .en{display:none}
+ #lnshop .perks{justify-content:flex-start}
+ #lnshop .title br{display:none}
+}
+#lnshop .lede .tc{display:none}@media (hover:none){#lnshop .lede .hv{display:none}#lnshop .lede .tc{display:inline}}
+</style>
+
+<div id="lnshop">
+<section class="hero"><div class="wrap">
+ <div class="sticker" aria-hidden="true">Pocket<br>全系列<br>適用</div>
+ <div class="brandrow"><span class="lg lg-h" data-logo aria-hidden="true"></span><b>調色飲料站</b><span class="friend">你的調色好朋友</span></div>
+ <h1 class="title">Pocket 拍完，<br><em>一鍵</em>就有電影感</h1>
+ <div class="hero-row">
+  <p class="hero-sub">三款原創 LUT，專為新手做的色彩特調。<br>飲料就是風格，甜度就是強度，不用學調色也能直接發片。</p>
+  <div class="actions"><a class="btn" data-buy href="#checkout">立即點單 NT$900</a><a class="link" href="#ln-bar">先試喝看看</a><p class="price-note"><s>NT$2,700</s> 早鳥價 NT$900 · 優惠碼已自動套用</p></div>
+ </div>
+ <div class="demo" id="ln-demo">
+  <div class="screen" id="ln-demo-screen"><span class="cap" id="ln-demo-cap">D-Log 原始畫面</span></div>
+  <div class="cups" id="ln-demo-cups"></div>
+  <svg class="hand pix" id="ln-hand" viewBox="0 0 10 12" aria-hidden="true"></svg>
+  <div class="fly" id="ln-fly"></div>
+ </div>
+ <ul class="perks"><li>一鍵套用</li><li>零經驗也能用</li><li>送 3 款 4K 底片顆粒</li><li>Mac / Windows 都能用</li><li>iPhone、空拍機也適用</li></ul>
+</div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+
+<section id="ln-bar"><div class="wrap">
+ <div class="head"><p class="num">01 試喝</p><h2>抓一杯，倒進畫面裡</h2><p class="lede">五種光線、五種主題。把杯子拖到畫面上，或直接點一下。想要底片感，再把第四杯「底片顆粒」也倒進去。</p></div>
+ <div class="scenes" id="ln-scenes" role="group" aria-label="選擇場景"></div>
+ <div class="screen" id="ln-screen"><span class="cap" id="ln-cap">D-Log 原始畫面</span><span class="cap r" id="ln-cap-r">半糖</span></div>
+ <div class="controls">
+  <div class="ctl-g"><div><p class="ctl-l">甜度</p><div class="seg" id="ln-sugar"><button type="button" data-v="half" aria-pressed="true">半糖（推薦）</button><button type="button" data-v="full" aria-pressed="false">全糖</button></div></div><div><p class="ctl-l">底片顆粒</p><div class="seg" id="ln-grain"><button type="button" data-v="0" aria-pressed="true">不加</button><button type="button" data-v="1" aria-pressed="false">加顆粒</button></div></div></div>
+  <div class="order" id="ln-order"><b>還沒點單</b>拖一杯到畫面上</div>
+ </div>
+ <p class="hint">↓ 把下面的杯子拖到畫面上，換換口味</p>
+ <div class="cups bar-cups" id="ln-cups"></div>
+ <button type="button" class="reset" id="ln-reset">回到原始畫面</button>
+ <p class="gnote">每杯都配一款專屬顆粒，跟著你點的飲料自動切換。網頁上是 4K 顆粒的局部預覽。</p>
+ <p class="inline-cta">喝到喜歡的了嗎？三杯 + 三款底片顆粒一次帶走 <a data-buy href="#checkout">NT$900 外帶 →</a></p>
+</div></section>
+
+<section class="gal"><div class="stripes top" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap">
+ <div class="head"><p class="num">02 實拍</p><h2>每一格都是 Pocket 實拍</h2><p class="lede"><span class="hv">先看 D-Log 原始畫面，滑過畫面，倒一杯看看。</span><span class="tc">往下滑，畫面會一邊滑一邊變色；也可以點一下切換。</span></p></div>
+ <div class="grid" id="ln-grid"></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><p class="num">03 對比</p><h2>左右拉拉看</h2></div>
+ <div class="tabs" id="ln-tabs"></div>
+ <div class="ba" id="ln-ba"><img id="ln-ba-a" alt=""><img class="after" id="ln-ba-b" alt=""><div class="line"></div><div class="knob">⇆</div><span class="t l" id="ln-ba-l"></span><span class="t r" id="ln-ba-r"></span><input type="range" min="0" max="100" value="50" id="ln-ba-in" aria-label="前後對比滑桿"></div>
+</div></section>
+
+<section class="menu"><div class="wrap">
+ <div class="head"><p class="num">04 菜單</p><h2>三杯，各有個性</h2></div>
+ <div class="board" id="ln-board"></div>
+ <div class="sugar">
+  <div><p class="k">半糖 · 預設推薦</p><h3>自然好看，直接發片</h3><p>風格明顯但不搶戲，第一次用就選半糖。</p></div>
+  <div><p class="k">全糖 · 想要更有味道</p><h3>濃郁有個性，氛圍拉滿</h3><p>對比和色調都更濃，適合短片開場或強烈的氛圍。</p></div>
+ </div>
+ <div class="bagzone" id="ln-bagzone"><div class="bag" aria-hidden="true"><svg class="pix bag-back" viewBox="0 0 40 36"></svg><svg class="pix bag-front" viewBox="0 0 40 36"></svg></div><p class="bagtxt" id="ln-bagtxt">往下滑，三杯一起裝袋</p></div>
+ <div class="mid-cta"><p><b>三杯都想要？</b>外帶四杯組，每杯都有半糖和全糖</p><a class="btn" data-buy href="#checkout">NT$900 立即點單</a></div>
+</div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section>
+
+<section><div class="wrap">
+ <div class="head"><p class="num">05 其他相機</p><h2>iPhone、空拍機、所有相機都能用</h2><p class="lede">為 Pocket 調校，但 iPhone、空拍機和其他相機用一般色彩（Rec.709）拍的畫面，都能直接一鍵套用。下面是 iPhone 和 DJI Mini 5 Pro 拍的直式影片，沒有轉換，直接套。</p></div>
+ <div class="others" id="ln-others"></div>
+</div></section>
+
+<section class="maker"><div class="wrap maker-in">
+ <div class="face"><img data-img="lut-s09-zhennai-half" alt="藍諾"></div>
+ <div class="maker-t">
+  <p class="num">為什麼做這包</p>
+  <h2>我想要的，是馬上就好看、<br>過幾年再看也不退流行的顏色</h2>
+  <p>市面上的 LUT 很多，但大部分都不是我要的感覺：不是太重、太網美，就是套上去要再修半天。所以我把自己喜歡的顏色調成這三杯，套上就是乾淨、耐看的電影感。</p>
+  <p class="sig"><b>藍諾</b>藍諾攝影學院創辦人 · <a href="https://www.youtube.com/watch?v=hwws-l5Zr70&t=6s" target="_blank" rel="noopener">DJI 合作創作者 ↗</a></p>
+ </div>
+</div></section>
+
+<section id="checkout" class="offer-s"><div class="stripes top" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap offer">
+ <div class="carrier" aria-hidden="true">
+  <div class="sticker p">送三款<br>底片顆粒</div>
+  <div class="row" id="ln-carrier"></div>
+  <svg class="tray pix" viewBox="0 0 90 30" id="ln-tray"></svg>
+  <div class="lbl"><span>珍奶</span><span>冰美式</span><span>百香綠</span><span>底片顆粒</span></div>
+ </div>
+ <div>
+  <div class="head" style="margin-bottom:22px"><p class="num">06 外帶</p><h2>一次帶走四杯</h2></div>
+  <div class="rc-wrap"><div class="stack receipt"><div class="rc-h"><b>調色飲料站</b><span>外帶單 · TAKE-AWAY</span></div>
+   <div class="it"><div><b>01 珍奶</b><span>半糖 + 全糖，兩種濃度</span></div><div class="v">NT$690</div></div>
+   <div class="it"><div><b>02 冰美式</b><span>半糖 + 全糖，兩種濃度</span></div><div class="v">NT$690</div></div>
+   <div class="it"><div><b>03 百香綠</b><span>半糖 + 全糖，兩種濃度</span></div><div class="v">NT$690</div></div>
+   <div class="it"><div><b>底片顆粒 × 3</b><span>4K、60 秒，每杯一款，疊上就有底片感</span></div><div class="v"><s>NT$450</s><br><span class="free">FREE</span></div></div>
+   <div class="it"><div><b>新手安裝教學</b><span>DaVinci、Premiere、Final Cut、CapCut 電腦版</span></div><div class="v"><s>NT$180</s><br><span class="free">FREE</span></div></div>
+   <div class="total"><span>小計</span><s>NT$2,700</s></div>
+   <div class="coupon"><span>優惠碼 <b>BUBBLE</b> 已自動套用</span><b>−NT$1,800（−67%）</b></div>
+   <div class="now"><span class="tl">應付</span><b>NT$900</b><span class="stamp">已折扣<br>67% OFF</span></div>
+   <a class="btn" data-buy href="#checkout">NT$900 立即點單</a>
+   <p class="gnote">結帳時自動帶入優惠碼 BUBBLE，不用自己輸入。購買後立即下載，Mac / Windows 都能用。<br>數位商品一經購買，恕不退款。</p>
+  </div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><p class="num">07 用法</p><h2>比泡一杯茶還快</h2></div>
+ <div class="steps">
+  <div class="step" style="--c:var(--red)"><p class="n">01</p><h3>先套 DJI 官方轉換</h3><p>Pocket 的 D-Log 或 D-Log M 素材，先套 DJI 官方的 Rec.709 轉換 LUT。</p></div>
+  <div class="step" style="--c:var(--purple)"><p class="n">02</p><h3>一鍵點一杯</h3><p>在下一層套上珍奶、冰美式或百香綠，點一下就完成。</p></div>
+  <div class="step" style="--c:var(--blue)"><p class="n">03</p><h3>選甜度，加顆粒</h3><p>半糖自然、全糖濃郁。想要底片感，再疊一層同款顆粒。</p></div>
+ </div>
+ <p class="note">不是用 Pocket 拍的？iPhone、空拍機和其他相機用一般色彩（Rec.709）拍的畫面，跳過第一步，直接一鍵套用就好。</p>
+ <p class="ctl-l" style="margin-top:48px">支援的剪輯軟體</p>
+ <div class="soft" id="ln-soft"></div>
+ <p class="gnote">Mac、Windows 都能用。任何支援 .cube 的軟體都可以，CapCut 手機版目前不能匯入自訂 LUT。</p>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><p class="num">08 Q&amp;A</p><h2>點單前想知道的</h2></div>
+ <div class="faq">
+  <div class="faq-item"><button class="faq-q" type="button">我完全沒調過色，用得了嗎？</button><div class="faq-a">可以，這包就是為零經驗的人做的。套 DJI 官方轉換，再一鍵套一杯飲料，選甜度，就完成了。不知道選哪杯，就點珍奶半糖。</div></div>
+  <div class="faq-item"><button class="faq-q" type="button">Pocket 3、iPhone 或其他相機能用嗎？</button><div class="faq-a">可以。Pocket 全系列都適用：用 D-Log 或 D-Log M 拍的，先套 DJI 官方對應機型的轉換 LUT，再套飲料。iPhone、空拍機和其他相機用一般色彩（Rec.709）拍的，直接套就好。iPhone 預設會錄 HDR，請先把專案設成 SDR / Rec.709，或在相機設定把「HDR 影片」關掉再拍。</div></div>
+  <div class="faq-item"><button class="faq-q" type="button">拍的時候要過曝嗎？</button><div class="faq-a">用 D-Log 或 D-Log M 拍的話，建議把曝光補償調到 +0.3 到 +0.7，暗部會更乾淨。用一般色彩拍就照平常曝光，不用特別調。</div></div>
+  <div class="faq-item"><button class="faq-q" type="button">Mac、Windows 都能用嗎？支援哪些軟體？</button><div class="faq-a">都能用。DaVinci Resolve、Premiere Pro、Final Cut Pro、CapCut 電腦版、After Effects，以及其他支援 .cube 格式的軟體都可以。CapCut 手機版目前不能匯入自訂 LUT。</div></div>
+  <div class="faq-item"><button class="faq-q" type="button">底片顆粒要怎麼用？</button><div class="faq-a">把顆粒影片放在素材上方一軌，混合模式選「覆蓋 Overlay」或「柔光 Soft Light」，再調整不透明度。三款顆粒都是免費附贈的。</div></div>
+  <div class="faq-item"><button class="faq-q" type="button">可以退款嗎？</button><div class="faq-a">這是數位商品，購買後就能立即下載，所以一經購買恕不退款。下單前可以先在上面的試喝區試試每一杯的效果。</div></div>
+ </div>
+</div></section>
+
+<div class="buybar" id="ln-buybar" aria-hidden="true"><div class="bb-in"><span class="lg lg-bb" data-logo></span><div><b>調色飲料站 · 外帶四杯組</b><span>3 款 LUT + 3 款底片顆粒 · 原價 <s>NT$2,700</s> · 優惠碼 BUBBLE 已套用</span></div><a class="btn" data-buy href="#checkout">NT$900 立即點單</a></div></div>
+
+<section class="cta"><div class="stripes top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="wrap">
+ <h2>今天喝哪杯？</h2>
+ <p class="sub">三杯原創 LUT · 送 3 款 4K 底片顆粒 · Mac / Windows 都能用</p>
+ <a class="btn y" data-buy href="#checkout">NT$900 立即點單</a>
+</div></section>
+</div>
+
+<script>
+(function(){
+ var CHECKOUT='https://www.eleanorfilm.academy/offers/emZcM268/checkout?coupon_code=BUBBLE'; /* paste the Kajabi checkout URL here */
+ /* image map: swap these for Kajabi media URLs */
+ var IMG_BASE='https://eleanorjiangvlogs-sudo.github.io/lut-pack-media/images/lut-',VID_BASE='https://eleanorjiangvlogs-sudo.github.io/lut-pack-media/grain/grain-',IMG={};
+ function src(k){return IMG[k]||(IMG_BASE+k+'.jpg');}
+ function gsrc(k){return IMG['grain-'+k]||(VID_BASE+k+'.mp4');}
+ var GNAME={zhennai:'細緻 35mm',americano:'柔和 16mm',passion:'復古金黃'};
+ var TASTE=[['s09','旅遊自拍 Vlog','戶外 · 白天人像'],['s02','室內逆光','窗邊 · 黃昏'],['s08','城市旅遊','街景 · 陰天'],['s04','戶外風景','大景 · 晴天'],['d01','空拍機','一般色彩 · 其他相機']];
+ var GRID=[['n183','旅遊美食 · 度假','zhennai','full'],['n159','樹蔭 · 低光','zhennai'],['s01','黃昏人像','zhennai'],['s03','室內人像 · 自然光','americano'],['s07','海島 · 大晴天','passion'],['s11','戶外風景 · 黃昏','zhennai'],['s12','寵物 · 海邊','passion'],['s10','旅途 · 交通','americano'],['s06','仰拍 · 藍天','passion'],['s05','樹林 · 綠色植物','zhennai']];
+ function isDrone(k){return k.charAt(0)==='d';}
+ function baseLabel(k){return isDrone(k)?'原始畫面（一般色彩）':'D-Log 原始畫面';}
+ var DR=[
+  {k:'zhennai',n:'珍奶',en:'BUBBLE TEA',c:'#b5651d',top:'#f1dfc4',l1:'#d6ad83',l2:'#a8754c',extra:'pearl',sw:['#f1ecde','#53a3d6','#d79d7f','#4a7314','#0c1417'],sl:['#1e2a5a','#6e2a80','#e0322b','#f26b21','#ffb81c']},
+  {k:'americano',n:'冰美式',en:'AMERICANO',c:'#2f6db5',top:'#7a5236',l1:'#5a3a26',l2:'#2c1a10',extra:'ice',sw:['#efe7d9','#7ea0b6','#d09e84','#5d6e45','#1a1e21']},
+  {k:'passion',n:'百香綠',en:'PASSION TEA',c:'#5f8f1c',top:'#f4d35e',l1:'#d8d65e',l2:'#a8b744',extra:'seed',sw:['#f9ebd2','#70b4d7','#e4a47c','#778e29','#292116'],sl:['#fff4cc','#36c2ef','#ffa86b','#a3d930','#f7b500']}];
+ var GRAIN={k:'grain',n:'底片顆粒',en:'FILM GRAIN',c:'#6e2a80',top:'#e9e4db',l1:'#a9a39a',l2:'#6f6a63',extra:'grain',sw:['#ece7de','#c4beb4','#999389','#6c6760','#3d3a36']};
+ function byK(k){return DR.filter(function(d){return d.k===k;})[0];}
+ var INK='#1c1626';
+ /* 16x24 pixel drink sprite */
+ function sprite(d,cls){
+  var R=[];function px(x,y,c){R.push('<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>');}
+  [[11,0],[11,1],[10,2],[10,3],[9,4]].forEach(function(p){px(p[0],p[1],d.c);px(p[0]+1,p[1],d.c);});
+  for(var x=1;x<15;x++){px(x,5,INK);px(x,6,INK);} px(0,6,INK);px(15,6,INK);
+  for(var y=7;y<23;y++){var t=(y-7)/15,l=Math.round(2+t*2),r=Math.round(13-t*2);px(l,y,INK);px(r,y,INK);
+   for(var x=l+1;x<r;x++){var col;if(d.sw&&y>=10&&y<=16){col=(y===10||y===16)?INK:(d.sl||d.sw)[y-11];}else{col=y<10?d.top:(y<16?d.l1:d.l2);if(x===l+1&&y>16&&y<21)col='rgba(255,255,255,.4)';}px(x,y,col);}}
+  for(var x=5;x<11;x++)px(x,23,INK);
+  if(d.extra==='pearl')[[6,20],[8,21],[10,20],[7,18],[9,19],[11,18],[6,17]].forEach(function(p){px(p[0],p[1],'#2a1a12');});
+  if(d.extra==='ice')[[5,17],[6,17],[5,18],[6,18],[9,19],[10,19],[9,20],[10,20]].forEach(function(p){px(p[0],p[1],'rgba(255,255,255,.55)');});
+  if(d.extra==='seed')[[6,18],[10,17],[8,20],[11,21],[7,21]].forEach(function(p){px(p[0],p[1],'#3d2a0e');});
+  if(d.extra==='grain')[[5,17],[8,18],[11,17],[6,19],[10,20],[7,21],[9,18],[11,20],[6,21]].forEach(function(p){px(p[0],p[1],'#2c2a27');});
+  return '<svg class="pix '+(cls||'')+'" viewBox="0 0 16 24" aria-hidden="true">'+R.join('')+'</svg>';
+ }
+ /* logo: smooth bubble-tea cup, film-box yellow with retro stripe decal */
+ var LID=0;
+ function logoSVG(){var id='lnlc'+(LID++),cup='M13 27 H51 L46.5 75 Q46 80 41 80 H23 Q18 80 17.5 75 Z';
+  return '<svg viewBox="0 0 64 84" aria-hidden="true"><defs><clipPath id="'+id+'"><path d="'+cup+'"/></clipPath></defs>'+
+  '<rect x="34" y="1" width="7" height="30" rx="2" transform="rotate(16 37.5 16)" fill="#e0322b" stroke="'+INK+'" stroke-width="2.5"/>'+
+  '<path d="'+cup+'" fill="#ffb81c"/>'+
+  '<g clip-path="url(#'+id+')"><g transform="rotate(-16 32 52)"><rect x="-10" y="40" width="90" height="4.5" fill="#1e2a5a"/><rect x="-10" y="44.5" width="90" height="4.5" fill="#6e2a80"/><rect x="-10" y="49" width="90" height="4.5" fill="#e0322b"/><rect x="-10" y="53.5" width="90" height="4.5" fill="#f26b21"/></g>'+
+  '<circle cx="24" cy="73" r="3.2" fill="'+INK+'"/><circle cx="32" cy="75" r="3.2" fill="'+INK+'"/><circle cx="40" cy="72.5" r="3.2" fill="'+INK+'"/><circle cx="28" cy="68" r="3.2" fill="'+INK+'"/><circle cx="37" cy="67" r="3.2" fill="'+INK+'"/></g>'+
+  '<path d="'+cup+'" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M11 26 Q12 13 32 13 Q52 13 53 26 Z" fill="#fff8ea" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<rect x="8" y="24.5" width="48" height="5.5" rx="2.75" fill="#fff8ea" stroke="'+INK+'" stroke-width="2.5"/></svg>';}
+ function lnInit(){
+  var root=document.getElementById('lnshop');if(!root||root.getAttribute('data-ready'))return;root.setAttribute('data-ready','1');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* live footage: each sample is a 5s looping mosaic video drawn onto a canvas, so every flavour stays frame-synced */
+  var VID_DIR='https://eleanorjiangvlogs-sudo.github.io/lut-pack-media/video/',LIVE=[];
+  function vsrc(n){return IMG['v-'+n]||(VID_DIR+n+'.mp4');}
+  var vio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var c=e.target._lc;if(!c)return;c.vis=e.isIntersecting;
+   if(c.vis){c.seen=true;if(c.name&&!c.v.getAttribute('src'))c.load();else if(!reduce){var p=c.v.play();if(p&&p.catch)p.catch(function(){});}}else c.v.pause();});},{rootMargin:'250px'}):null;
+  function comp(host,name,cols,rows){
+   var cv=document.createElement('canvas');cv.className='cv';cv.setAttribute('aria-hidden','true');host.insertBefore(cv,host.firstChild);
+   var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';
+   var c={v:v,cv:cv,ctx:cv.getContext('2d'),cols:cols,rows:rows,tile:0,prev:null,fadeT:0,name:name,vis:!vio,seen:!vio,ready:false,splitFn:null};
+   c.load=function(){c.ready=false;v.src=vsrc(c.name);v.load();if(c.vis&&!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){});}};
+   c.setName=function(n){if(c.name===n)return;c.name=n;c.ready=false;c.prev=null;c.ctx.clearRect(0,0,cv.width,cv.height);if(c.seen)c.load();};
+   v.addEventListener('loadeddata',function(){c.tw=Math.round(v.videoWidth/cols);c.th=Math.round(v.videoHeight/rows);if(cv.width!==c.tw)cv.width=c.tw;if(cv.height!==c.th)cv.height=c.th;c.ready=true;drawC(c);});
+   host._lc=c;LIVE.push(c);if(vio)vio.observe(host);else if(name)c.load();
+   return c;}
+  function setTile(c,i){if(c.tile===i)return;c.prev=c.tile;c.fadeT=performance.now();c.tile=i;}
+  function drawC(c){if(!c.ready)return;var x=c.ctx,v=c.v,W=c.tw,H=c.th;
+   function tx(i){return (i%c.cols)*W;}function ty(i){return Math.floor(i/c.cols)*H;}
+   try{
+    if(c.splitFn){var s=Math.max(0,Math.min(1,c.splitFn())),sx=Math.round(W*s);
+     x.drawImage(v,tx(1),ty(1),W,H,0,0,W,H);if(sx<W)x.drawImage(v,tx(0)+sx,ty(0),W-sx,H,sx,0,W-sx,H);return;}
+    x.globalAlpha=1;x.drawImage(v,tx(c.tile),ty(c.tile),W,H,0,0,W,H);
+    if(c.prev!=null){var k=(performance.now()-c.fadeT)/450;if(k<1){x.globalAlpha=1-k;x.drawImage(v,tx(c.prev),ty(c.prev),W,H,0,0,W,H);x.globalAlpha=1;}else c.prev=null;}
+   }catch(e){}}
+  (function loop(){LIVE.forEach(function(c){if(c.vis&&c.ready)drawC(c);});requestAnimationFrame(loop);})();
+
+  root.querySelectorAll('[data-logo]').forEach(function(s){s.innerHTML=logoSVG();});
+  root.querySelectorAll('[data-buy]').forEach(function(a){a.href=CHECKOUT;});
+  var H=['X.........','XX........','XOX.......','XOOX......','XOOOX.....','XOOOOX....','XOOOOOX...','XOOOOOOX..','XOOOOXXXX.','XOXOOX....','XX.XOOX...','X...XX....'];
+  document.getElementById('ln-hand').innerHTML=H.map(function(r,y){return r.split('').map(function(ch,x){return ch==='.'?'':'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+(ch==='X'?INK:'#fff')+'"/>';}).join('');}).join('');
+  var BITS=['#ffb81c','#e0322b','#6e2a80','#f26b21','#2f6db5'];
+  function burst(host,x,y,c){if(reduce)return;for(var i=0;i<10;i++){(function(i){var b=document.createElement('span');b.className='bit';b.style.background=i%2?c:BITS[i%5];b.style.left=x+'px';b.style.top=y+'px';host.appendChild(b);
+   var a=Math.PI*2*i/10,dist=28+(i%3)*14,n=0;var t=setInterval(function(){n++;b.style.transform='translate('+Math.round(Math.cos(a)*dist*n/16)*4+'px,'+Math.round(Math.sin(a)*dist*n/16)*4+'px)';if(n>=4){clearInterval(t);b.remove();}},70);})(i);}}
+
+  /* tasting bar */
+  var screen=document.getElementById('ln-screen');var st={scene:TASTE[0][0],sugar:'half',drink:'zhennai',grain:false},layers={},gv={};
+  var tc=comp(screen,null,2,4);
+  function tcUpd(){tc.setName('taste-'+st.scene);var i=0;if(st.drink){i={zhennai:1,americano:3,passion:5}[st.drink]+(st.sugar==='full'?1:0);}setTile(tc,i);}
+  function key(){return st.scene+'-'+(st.drink?st.drink+'-'+st.sugar:'base');}
+  function grainShow(){var gk=st.drink||'zhennai';
+   if(st.grain&&!gv[gk]){var v=document.createElement('video');v.className='grain';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';v.src=gsrc(gk);screen.appendChild(v);gv[gk]=v;}
+   Object.keys(gv).forEach(function(x){var on=st.grain&&x===gk;gv[x].classList.toggle('on',on);if(on&&!reduce){var p=gv[x].play();if(p&&p.catch)p.catch(function(){});}else gv[x].pause();});
+   root.querySelectorAll('#ln-grain button').forEach(function(b){b.setAttribute('aria-pressed',(b.getAttribute('data-v')==='1')===st.grain?'true':'false');});}
+  function show(){var k=key();
+   if(!layers[k]){var im=document.createElement('img');im.alt='';im.src=src(k);screen.appendChild(im);layers[k]=im;im.onload=function(){show();};}
+   Object.keys(layers).forEach(function(x){layers[x].classList.toggle('on',x===k);});
+   var d=byK(st.drink),sg=st.sugar==='half'?'半糖':'全糖';
+   document.getElementById('ln-cap').textContent=(d?d.n+' · '+sg:baseLabel(st.scene))+(st.grain?' + 顆粒':'');
+   document.getElementById('ln-cap-r').textContent=sg;
+   var gl=st.grain?'＋'+GNAME[st.drink||'zhennai']+'顆粒':'';
+   document.getElementById('ln-order').innerHTML=d?'<b>'+d.n+' '+sg+(st.grain?' + 顆粒':'')+'</b>'+(gl||(st.sugar==='half'?'自然好看，直接發片':'濃郁有個性，氛圍拉滿')):(st.grain?'<b>只加顆粒</b>'+gl+'，再點一杯試試':'<b>還沒點單</b>拖一杯到畫面上');
+   root.querySelectorAll('#ln-cups .cup').forEach(function(c){var k=c.getAttribute('data-k');c.classList.toggle('active',k==='grain'?st.grain:k===st.drink);});
+   tcUpd();grainShow();}
+  var scn=document.getElementById('ln-scenes');
+  TASTE.forEach(function(s){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',s[0]===st.scene?'true':'false');
+   b.innerHTML='<img alt="" loading="lazy" src="'+src(s[0]+'-base')+'">'+s[1]+'<span class="tag">'+s[2]+'</span>';
+   b.addEventListener('click',function(){scn.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});st.scene=s[0];show();});scn.appendChild(b);});
+  var sg=document.getElementById('ln-sugar');sg.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){sg.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});st.sugar=b.getAttribute('data-v');show();});});
+  root.querySelectorAll('#ln-grain button').forEach(function(b){b.addEventListener('click',function(){st.grain=b.getAttribute('data-v')==='1';show();});});
+  document.getElementById('ln-reset').addEventListener('click',function(){st.drink=null;st.grain=false;show();});
+  function inside(e){var r=screen.getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;}
+  function apply(k,e){if(k==='grain')st.grain=true;else st.drink=k;show();var r=screen.getBoundingClientRect();burst(screen,(e?e.clientX:r.left+r.width/2)-r.left,(e?e.clientY:r.top+r.height/2)-r.top,(byK(k)||GRAIN).c);}
+  var cups=document.getElementById('ln-cups');
+  DR.concat([GRAIN]).forEach(function(d){var b=document.createElement('button');b.type='button';b.className='cup';b.setAttribute('data-k',d.k);b.style.setProperty('--c',d.c);b.setAttribute('aria-label','把'+d.n+'倒進畫面');
+   b.innerHTML=sprite(d)+'<span class="nm">'+d.n+'</span><span class="en">'+d.en+'</span>';
+   var sx=null,sy=0,moved=false,gh=null;
+   b.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;moved=false;try{b.setPointerCapture(e.pointerId);}catch(_){}});
+   b.addEventListener('pointermove',function(e){if(sx==null)return;if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)>6){moved=true;gh=document.createElement('div');gh.className='ghost';gh.innerHTML=sprite(d);root.appendChild(gh);b.style.opacity=.3;}
+    if(gh){gh.style.left=(Math.round(e.clientX/4)*4)+'px';gh.style.top=(Math.round(e.clientY/4)*4)+'px';screen.classList.toggle('drop',inside(e));}});
+   function end(e){if(sx==null)return;if(gh){if(inside(e))apply(d.k,e);gh.remove();gh=null;b.style.opacity='';screen.classList.remove('drop');}else if(!moved)apply(d.k);sx=null;}
+   b.addEventListener('pointerup',end);b.addEventListener('pointercancel',function(){if(gh){gh.remove();gh=null;}b.style.opacity='';sx=null;screen.classList.remove('drop');});
+   cups.appendChild(b);});
+  show();
+
+  /* sample grid: hover or press to see the D-Log original */
+  var grid=document.getElementById('ln-grid');
+  var TOUCH=window.matchMedia&&window.matchMedia('(hover: none)').matches;
+  function wipeP(el){var r=el.getBoundingClientRect(),vh=window.innerHeight;return Math.max(0,Math.min(1,(vh*0.82-r.top)/(vh*0.42)));}
+  GRID.forEach(function(g,gi){var d=byK(g[2]),sg=g[3]||'half',sgl=sg==='full'?' 全糖':' 半糖';var f=document.createElement('figure');f.className='gcell'+(gi===0?' feat':'');f.tabIndex=0;f.setAttribute('aria-label',g[1]+'，'+d.n+sgl+'，按住看調色後的畫面');
+   f.innerHTML='<img class="a" alt="" loading="lazy" src="'+src(g[0]+'-base')+'"><img class="b" alt="" loading="lazy" src="'+src(g[0]+'-'+g[2]+'-'+sg)+'"><span class="tg">D-Log 原始</span><figcaption>'+g[1]+'</figcaption>';
+   var gc=comp(f,'grid-'+g[0]+'-'+g[2]+(g[3]?'-'+g[3]:''),1,2);gc.splitFn=function(){return f.classList.contains('show')?0:1;};
+   var tg=f.querySelector('.tg');function on(){f.classList.add('show');tg.textContent=d.n+sgl;}function off(){f.classList.remove('show');tg.textContent='D-Log 原始';}
+   if(TOUCH){f._tap=null;f.addEventListener('click',function(){f._tap=!f.classList.contains('show');f._tap?on():off();});
+    gc.splitFn=function(){if(f._tap!==null)return f._tap?0:1;var p=wipeP(f),sh=p>0.5;if(sh!==f.classList.contains('show')){sh?on():off();}return 1-p;};
+    var wu=function(){if(f._tap!==null){if(Math.abs(wipeP(f)-(f._tap?1:0))<0.02)f._tap=null;return;}var sh=wipeP(f)>0.5;if(sh!==f.classList.contains('show')){sh?on():off();}};
+    window.addEventListener('scroll',wu,{passive:true});setTimeout(wu,300);
+   }else{f.addEventListener('pointerenter',on);f.addEventListener('pointerleave',off);}
+   f.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();on();}});f.addEventListener('keyup',off);f.addEventListener('blur',off);
+   grid.appendChild(f);});
+
+  /* before / after */
+  var BA=[['珍奶','s13','zhennai'],['冰美式','s02','americano'],['百香綠','s07','passion'],['空拍機','d01','zhennai']];
+  var tabs=document.getElementById('ln-tabs'),ba=document.getElementById('ln-ba'),inp=document.getElementById('ln-ba-in');
+  var bac=comp(ba,null,1,2);bac.splitFn=function(){return inp.value/100;};
+  function setBA(i){var p=BA[i],d=byK(p[2]);bac.setName('ba-'+p[1]+'-'+p[2]);document.getElementById('ln-ba-a').src=src(p[1]+'-base');document.getElementById('ln-ba-b').src=src(p[1]+'-'+p[2]+'-full');
+   document.getElementById('ln-ba-l').textContent=isDrone(p[1])?'原始畫面':'D-Log 原始';document.getElementById('ln-ba-r').textContent=d.n+' 全糖';
+   tabs.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});}
+  BA.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.addEventListener('click',function(){setBA(i);});tabs.appendChild(b);});
+  setBA(0);inp.addEventListener('input',function(){ba.style.setProperty('--p',inp.value+'%');});
+  if(!reduce&&'IntersectionObserver' in window){var stop=false;inp.addEventListener('pointerdown',function(){stop=true;});
+   var io=new IntersectionObserver(function(en){if(!en[0].isIntersecting)return;io.disconnect();var t0=null;function sw(t){if(stop)return;if(!t0)t0=t;var v=50+28*Math.sin((t-t0)/800);ba.style.setProperty('--p',v+'%');inp.value=v;if(t-t0<3300)requestAnimationFrame(sw);else{ba.style.setProperty('--p','50%');inp.value=50;}}requestAnimationFrame(sw);},{threshold:.5});io.observe(ba);}
+
+  /* menu board */
+  var info={zhennai:['NO.01 · 招牌','濃郁有層次的對比，陰影帶一點青，亮部偏奶油。不知道點什麼，就點這杯。',['Vlog','旅行','日常']],americano:['NO.02 · 霧面','柔和霧面的負片感，黑不死黑，亮部帶暖光，膚色溫潤，其他顏色安靜低調。',['人像','生活感','懷舊']],passion:['NO.03 · 夏日','金黃色的假期底片，明亮通透，天空和海是鮮明的青藍，皮膚有曬過的光澤。',['海邊','夏天','度假']]};
+  var board=document.getElementById('ln-board');DR.forEach(function(d){var x=info[d.k];var el=document.createElement('div');el.className='dr';el.style.setProperty('--c',d.c);
+   el.innerHTML=(d.k==='zhennai'?'<div class="sticker y" aria-hidden="true">新手<br>首選</div>':'')+sprite(d)+'<p class="no">'+x[0]+'</p><h3>'+d.n+'</h3><p class="en">'+d.en+'</p><p class="swlbl">這杯的色調</p><div class="swatch">'+(d.sl||d.sw).map(function(c){return '<i style="background:'+c+'"></i>';}).join('')+'</div><p>'+x[1]+'</p><div class="notes">'+x[2].map(function(t){return '<span>'+t+'</span>';}).join('')+'</div>';board.appendChild(el);});
+
+  /* menu: the three drinks fall into a take-away bag as you scroll */
+  (function(){
+   var menuS=root.querySelector('.menu'),bz=document.getElementById('ln-bagzone'),bagEl=bz.querySelector('.bag'),txt=document.getElementById('ln-bagtxt');
+   var BK=[],FR=[];function bp(a,x,y,w,h,c){a.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>');}
+   /* back panel + handles (behind the cups) */
+   bp(BK,10,0,2,6,INK);bp(BK,10,0,7,2,INK);bp(BK,15,0,2,6,INK);bp(BK,23,0,2,6,INK);bp(BK,23,0,7,2,INK);bp(BK,28,0,2,6,INK);
+   bp(BK,4,5,32,4,'#7d5a37');bp(BK,4,5,32,1,INK);bp(BK,3,5,1,4,INK);bp(BK,36,5,1,4,INK);
+   /* front panel (in front of the cups) */
+   bp(FR,3,8,34,28,INK);bp(FR,4,9,32,26,'#c99a5e');bp(FR,4,9,32,2,'#e2b97f');bp(FR,4,11,2,24,'#b08450');
+   bp(FR,4,18,32,2,'#1e2a5a');bp(FR,4,20,32,2,'#6e2a80');bp(FR,4,22,32,2,'#e0322b');bp(FR,4,24,32,2,'#f26b21');
+   bp(FR,17,28,6,5,'#ffb81c');bp(FR,18,27,4,1,'#ffb81c');bp(FR,18,33,4,1,'#ffb81c');bp(FR,19,29,2,3,'#e0322b');
+   bz.querySelector('.bag-back').innerHTML=BK.join('');bz.querySelector('.bag-front').innerHTML=FR.join('');
+   var srcs=[].slice.call(root.querySelectorAll('#ln-board .dr > svg'));
+   if(reduce){txt.textContent='三杯都裝好了！外帶四杯組再送底片顆粒';return;}
+   var flies=DR.map(function(d){var f=document.createElement('div');f.className='mfly';f.innerHTML=sprite(d);menuS.appendChild(f);return f;});
+   function rel(el){var a=menuS.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height};}
+   var last=-1,ticking=false;
+   function bump(){bagEl.classList.remove('bump');void bagEl.offsetWidth;bagEl.classList.add('bump');}
+   function upd(){ticking=false;var vh=window.innerHeight,r=bz.getBoundingClientRect();
+    var p=Math.min(1,Math.max(0,(vh*.8-r.top)/(vh*.5))),B=rel(bagEl),n=0;
+    flies.forEach(function(f,i){var s=rel(srcs[i]),q=Math.min(1,Math.max(0,(p-i*.15)/.55));
+     var ex=B.x+B.w*(.5+(i-1)*.24)-32,ey=B.y+B.h*.2-53;
+     var x=Math.round((s.x+(ex-s.x)*q)/4)*4,y=Math.round((s.y+(ey-s.y)*q*q)/4)*4,rot=Math.round((i-1)*10*Math.sin(q*Math.PI));
+     f.style.transform='translate('+x+'px,'+y+'px) rotate('+rot+'deg)';f.style.opacity=q>0?1:0;srcs[i].style.visibility=q>0?'hidden':'';
+     if(q>=1)n++;});
+    if(n!==last){if(n>last&&last>=0)bump();last=n;
+     txt.textContent=n===3?'三杯都裝好了！外帶四杯組再送底片顆粒':(n===0?'往下滑，三杯一起裝袋':'裝袋中 '+n+' / 3');}}
+   function req(){if(!ticking){ticking=true;requestAnimationFrame(upd);}}
+   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);upd();
+  })();
+
+  /* other cameras */
+  var oth=document.getElementById('ln-others');[['o01','passion','DJI 空拍機'],['o02','americano','iPhone'],['o03','zhennai','iPhone']].forEach(function(p){var d=byK(p[1]);var w=document.createElement('div');
+   w.innerHTML='<div class="ba"><img alt="原始畫面" src="'+src(p[0]+'-base')+'"><img class="after" alt="'+d.n+'" src="'+src(p[0]+'-'+p[1]+'-half')+'"><div class="line"></div><div class="knob">⇆</div><input type="range" min="0" max="100" value="50" aria-label="'+d.n+' 前後對比"></div><p><b>'+p[2]+'</b> 一般色彩 → '+d.n+' 半糖</p>';
+   var bx=w.querySelector('.ba'),ip=w.querySelector('input');var oc=comp(bx,'oth-'+p[0]+'-'+p[1],2,1);oc.splitFn=function(){return ip.value/100;};ip.addEventListener('input',function(){bx.style.setProperty('--p',ip.value+'%');});oth.appendChild(w);});
+
+  /* carrier */
+  var car=document.getElementById('ln-carrier');DR.concat([GRAIN]).forEach(function(d){car.innerHTML+=sprite(d);});
+  var T=[];function tp(x,y,w,h,c){T.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>');}
+  tp(4,8,82,18,'#b98b5c');tp(4,8,82,2,'#d4a876');tp(4,24,82,2,'#8a6440');for(var i=0;i<4;i++){tp(8+i*20,10,14,3,'#8a6440');}
+  tp(4,15,82,2,'#1e2a5a');tp(4,17,82,2,'#6e2a80');tp(4,19,82,2,'#e0322b');tp(4,21,82,2,'#f26b21');
+  tp(40,0,10,2,'#8a6440');tp(38,2,2,7,'#8a6440');tp(50,2,2,7,'#8a6440');
+  document.getElementById('ln-tray').innerHTML=T.join('');
+
+  /* compatible software: generic pixel icons; drop official logo files into IMG['logo-<key>'] */
+  function gridIcon(rows,c){return '<svg class="pix ic" viewBox="0 0 12 12" aria-hidden="true">'+rows.map(function(r,y){return r.split('').map(function(ch,x){return ch==='#'?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+c+'"/>':'';}).join('');}).join('')+'</svg>';}
+  var ICON={reel:['...####...','..#....#..','.#.##.##.#','#..##.##..#','#........#','#...##...#','#........#','#.##..##.#','.#.##.##.#','..#....#..','...####...'],
+   clap:['##########','#.##.##.##','##########','..........','##########','#........#','#........#','#........#','#........#','##########'],
+   play:['##........','####......','######....','########..','##########','##########','########..','######....','####......','##........'],
+   cut:['##......##','.##....##.','..##..##..','...####...','....##....','...####...','.##.##.##.','#..#..#..#','#..#..#..#','.##....##.'],
+   layer:['....##....','..##..##..','##......##','..##..##..','##..##..##','..##..##..','##......##','..##..##..','....##....','..........']};
+  var SOFT=[['davinci','DaVinci Resolve','免費版也能用','reel','#e0322b'],['premiere','Premiere Pro','.cube 匯入','play','#6e2a80'],['fcp','Final Cut Pro','自訂 LUT 效果','clap','#f26b21'],['capcut','CapCut 電腦版','LUT 匯入','cut','#1e2a5a'],['ae','After Effects','.cube 匯入','layer','#2f6db5']];
+  function tick(delay){return '<svg class="pix tk" style="transition-delay:'+delay+'s" viewBox="0 0 9 9" aria-hidden="true"><rect x="2" y="0" width="5" height="1" fill="#2f6db5"/><rect x="1" y="1" width="7" height="1" fill="#2f6db5"/><rect x="0" y="2" width="9" height="5" fill="#2f6db5"/><rect x="1" y="7" width="7" height="1" fill="#2f6db5"/><rect x="2" y="8" width="5" height="1" fill="#2f6db5"/><rect x="6" y="2" width="1" height="1" fill="#fff"/><rect x="5" y="3" width="1" height="1" fill="#fff"/><rect x="4" y="4" width="1" height="1" fill="#fff"/><rect x="3" y="5" width="1" height="1" fill="#fff"/><rect x="2" y="4" width="1" height="1" fill="#fff"/></svg>';}
+  var soft=document.getElementById('ln-soft');
+  SOFT.forEach(function(s,i){var w=document.createElement('div');w.className='sw';w.style.transitionDelay=(i*.14)+'s';w.style.setProperty('--c',s[4]);
+   var ic=IMG['logo-'+s[0]]?'<img class="ic" alt="" src="'+IMG['logo-'+s[0]]+'">':gridIcon(ICON[s[3]],s[4]);
+   w.innerHTML=tick(i*.14+.35)+ic+'<b>'+s[1]+'</b><span>'+s[2]+'</span>';soft.appendChild(w);});
+  if('IntersectionObserver' in window&&!reduce){var sio=new IntersectionObserver(function(es){if(es[0].isIntersecting){soft.classList.add('in');sio.disconnect();}},{threshold:.4});sio.observe(soft);}else soft.classList.add('in');
+
+  root.querySelectorAll('[data-img]').forEach(function(im){var k=im.getAttribute('data-img');im.src=IMG[k]||('https://eleanorjiangvlogs-sudo.github.io/lut-pack-media/images/'+k+'.jpg');});
+  /* sticky buy bar: hidden on hero, offer and final CTA */
+  var bb=document.getElementById('ln-buybar'),bba=bb.querySelector('a'),vis={hero:true};
+  function bbUpd(){var on=!vis.hero&&!vis.checkout&&!vis.cta;bb.classList.toggle('show',on);bb.setAttribute('aria-hidden',on?'false':'true');bba.tabIndex=on?0:-1;}
+  bbUpd();
+  if('IntersectionObserver' in window){var bio=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.getAttribute('data-bb')]=e.isIntersecting;});bbUpd();});
+   [['hero',root.querySelector('.hero')],['checkout',document.getElementById('checkout')],['cta',root.querySelector('.cta')]].forEach(function(p){p[1].setAttribute('data-bb',p[0]);bio.observe(p[1]);});}
+
+  /* faq */
+  root.querySelectorAll('.faq-item').forEach(function(it){it.querySelector('.faq-q').addEventListener('click',function(){var o=it.classList.contains('open');root.querySelectorAll('.faq-item').forEach(function(x){x.classList.remove('open');});if(!o)it.classList.add('open');});});
+
+  /* hero demo: pixel hand drags each drink into the footage */
+  var stage=document.getElementById('ln-demo'),dscr=document.getElementById('ln-demo-screen'),dc=document.getElementById('ln-demo-cups'),hand=document.getElementById('ln-hand'),fly=document.getElementById('ln-fly'),cap=document.getElementById('ln-demo-cap');
+  var HS='n169',hl={};['base','zhennai-full','americano-full','passion-full'].forEach(function(v,i){var im=document.createElement('img');im.alt='';im.src=src(HS+'-'+v);if(i===1)im.className='on';dscr.appendChild(im);hl[v]=im;});
+  var hc=comp(dscr,'hero-n169',2,2);hc.tile=1;
+  function heroShow(v,label){setTile(hc,{base:0,'zhennai-full':1,'americano-full':2,'passion-full':3}[v]);Object.keys(hl).forEach(function(x){hl[x].classList.toggle('on',x===v);});cap.textContent=label;}
+  heroShow('zhennai-full','珍奶 · 全糖');
+  DR.forEach(function(d){var s=document.createElement('div');s.className='cup';s.style.cursor='default';s.style.setProperty('--c',d.c);s.innerHTML=sprite(d)+'<span class="nm">'+d.n+'</span><span class="en">'+d.en+'</span>';dc.appendChild(s);});
+  if(reduce){heroShow('zhennai-full','珍奶 · 全糖');return;}
+  function rel(el){var a=stage.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left+b.width/2,y:b.top-a.top+b.height/2};}
+  function mv(el,a,b,ms){var steps=Math.max(4,Math.round(ms/83));return new Promise(function(res){var i=0;var t=setInterval(function(){i++;var k=i/steps,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;var x=Math.round((a.x+(b.x-a.x)*e)/4)*4,y=Math.round((a.y+(b.y-a.y)*e)/4)*4;el.style.transform='translate('+x+'px,'+y+'px)';if(i>=steps){clearInterval(t);res();}},83);});}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  var i=1;
+  (async function loop(){await wait(2800);heroShow('base','D-Log 原始畫面');await wait(1100);
+   while(true){if(document.hidden){await wait(600);continue;}
+    var d=DR[i%3],cupEl=dc.children[i%3],s=rel(dscr),c=rel(cupEl.querySelector('svg'));
+    hand.classList.add('show');await mv(hand,{x:c.x+80,y:c.y+40},{x:c.x,y:c.y},600);
+    fly.innerHTML=sprite(d);fly.style.opacity=1;cupEl.style.opacity=.25;
+    var tgt={x:s.x+(i%3-1)*90,y:s.y};
+    await Promise.all([mv(hand,{x:c.x,y:c.y},tgt,1000),mv(fly,{x:c.x-34,y:c.y-66},{x:tgt.x-34,y:tgt.y-66},1000)]);
+    fly.style.opacity=0;cupEl.style.opacity='';var r=dscr.getBoundingClientRect(),a=stage.getBoundingClientRect();burst(dscr,tgt.x-(r.left-a.left),tgt.y-(r.top-a.top),d.c);
+    heroShow(d.k+'-full',d.n+' · 全糖');hand.classList.remove('show');
+    await wait(2600);heroShow('base','D-Log 原始畫面');await wait(900);i++;}
+  })();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lnInit);else lnInit();
+})();
+</script>
